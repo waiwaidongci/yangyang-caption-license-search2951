@@ -21,3 +21,8 @@
 | 15 | `record-permission` | permission_version |
 | 16 | `search-captions` | matched_assets |
 | 17 | `verify-delivery` | valid, reason |
+
+巡映多站联选的端到端演示见 [`fixtures/tour.json`](../fixtures/tour.json)（27 步），
+运行 `python3 -m service --db state/tour.sqlite3 demo --scenario fixtures/tour.json`，
+动作与业务规则说明见 [巡映联选](TOUR.md)。该场景覆盖最差站相关度排序、首站确认前
+失权全站重选、首站锁定后新版不迁移、缺授权同版补证、确认重试不重复发证与撤权停用。

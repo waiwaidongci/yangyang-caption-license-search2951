@@ -1,5 +1,5 @@
 """Caption archivist operations and delivery checkpoints."""
-from . import catalog, languages, retrieval, rights
+from . import catalog, languages, retrieval, rights, tour
 
 
 def configure(db):
@@ -14,6 +14,7 @@ def configure(db):
             FOREIGN KEY(grant_id,grant_version) REFERENCES permission(grant_id,version)
         )"""
     )
+    tour.configure(db)
 
 
 def stage(db, data):
@@ -141,6 +142,37 @@ def expiry_report(db, data):
             "expirations": result}
 
 
+# --- Touring-screening (巡映) multi-station selection and confirmation ---
+
+def create_tour(db, data):
+    return tour.create_tour(db, data)
+
+
+def add_tour_station(db, data):
+    return tour.add_station(db, data)
+
+
+def select_tour(db, data):
+    return tour.select_tour(db, data)
+
+
+def confirm_station(db, data):
+    return tour.confirm_station(db, data)
+
+
+def get_tour(db, data):
+    tour_id = data.get("tour_id") or (data.get("tour") or {}).get("tour_id")
+    return tour.read_tour(db, tour_id)
+
+
+def verify_tour_credential(db, data):
+    return tour.verify_tour_credential(db, data)
+
+
+def list_tours(db, data):
+    return tour.list_tours(db, data)
+
+
 ACTIONS = {
     "stage-caption": stage, "add-titles": labels, "publish-caption": publish, "asset-details": asset_details,
     "record-permission": record_permission, "revoke-permission": revoke_permission,
@@ -149,4 +181,33 @@ ACTIONS = {
     "eligible-languages": retrieval.matching_languages, "reserve-delivery": reserve_delivery,
     "verify-delivery": verify_delivery, "revocation-report": revoke_report,
     "expiry-report": expiry_report, "authorized-count": retrieval.authorized_count,
+    # Touring screening: canonical actions plus equivalent action names so
+    # operators and scenarios can use the vocabulary of the rollout.
+    "create-tour": create_tour,
+    "tour-create": create_tour,
+    "add-tour-station": add_tour_station,
+    "select-tour": select_tour,
+    "plan-tour": select_tour,
+    "reselect-tour": select_tour,
+    "tour-select": select_tour,
+    "confirm-station": confirm_station,
+    "confirm-tour-station": confirm_station,
+    "tour-confirm-station": confirm_station,
+    "get-tour": get_tour,
+    "tour-detail": get_tour,
+    "tour-state": get_tour,
+    "tour-read": get_tour,
+    "list-tours": list_tours,
+    "tours": list_tours,
+    "verify-tour-credential": verify_tour_credential,
+    "verify-tour": verify_tour_credential,
+    "tour-verify": verify_tour_credential,
 }
+
+# Actions whose Idempotency-Key receipts are replayed by the CLI/HTTP app.
+# Station confirmation is additionally idempotent in the domain itself: one
+# credential exists per (tour, station), so bare retries never re-issue.
+REPLAY_ACTIONS = frozenset({
+    "create-tour", "tour-create",
+    "confirm-station", "confirm-tour-station", "tour-confirm-station",
+})

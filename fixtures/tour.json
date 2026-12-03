@@ -1,0 +1,282 @@
+[
+  {
+    "action": "stage-caption",
+    "data": {
+      "asset": "tour-film",
+      "film": "reef-tour",
+      "language": "zh",
+      "script": "cjk",
+      "source": "tour-ingest-11",
+      "cue_count": 210,
+      "quality": 90,
+      "checksum": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "expect": {"revision": 1}
+  },
+  {
+    "action": "add-titles",
+    "data": {
+      "asset": "tour-film",
+      "titles": [
+        {"locale": "zh-CN", "title": "礁石清晨"},
+        {"locale": "zh-TW", "title": "礁石之晨"},
+        {"locale": "en", "title": "Reef Morning"}
+      ]
+    },
+    "expect": {"accepted": 3}
+  },
+  {
+    "action": "publish-caption",
+    "data": {"asset": "tour-film", "revision": 1},
+    "expect": {"state": "published"}
+  },
+  {
+    "action": "record-permission",
+    "data": {
+      "grant_id": "T-CN",
+      "asset": "tour-film",
+      "revision": 1,
+      "region": "CN",
+      "purpose": "screening",
+      "start": "2027-04-01",
+      "end": "2027-05-01",
+      "reference": "CN tour memo v1"
+    },
+    "expect": {"permission_version": 1}
+  },
+  {
+    "action": "record-permission",
+    "data": {
+      "grant_id": "T-TW",
+      "asset": "tour-film",
+      "revision": 1,
+      "region": "TW",
+      "purpose": "screening",
+      "start": "2027-04-01",
+      "end": "2027-05-01",
+      "reference": "TW tour memo v1"
+    },
+    "expect": {"permission_version": 1}
+  },
+  {
+    "action": "create-tour",
+    "data": {
+      "tour_id": "T-TOUR-1",
+      "purpose": "screening",
+      "subtitle": "zh",
+      "stations": [
+        {
+          "station_id": "SH",
+          "region": "CN",
+          "start": "2027-04-10",
+          "end": "2027-04-12",
+          "query": "礁石清晨",
+          "locale": "zh-CN",
+          "fallback_locale": "zh"
+        },
+        {
+          "station_id": "TP",
+          "region": "TW",
+          "start": "2027-04-18",
+          "end": "2027-04-20",
+          "query": "礁石之晨",
+          "locale": "zh-TW",
+          "fallback_locale": "zh"
+        }
+      ]
+    },
+    "expect": {"tour_id": "T-TOUR-1", "status": "draft", "station_count": 2}
+  },
+  {
+    "action": "select-tour",
+    "data": {"tour_id": "T-TOUR-1"},
+    "expect": {"status": "selected", "plan_epoch": 1, "station_count": 2, "issued_count": 0}
+  },
+  {
+    "action": "revoke-permission",
+    "data": {
+      "grant_id": "T-CN",
+      "expected_version": 1,
+      "reference": "CN withdrawal before first confirmation"
+    },
+    "expect": {"revoked": true, "permission_version": 2}
+  },
+  {
+    "action": "stage-caption",
+    "data": {
+      "asset": "tour-film",
+      "film": "reef-tour",
+      "language": "zh",
+      "script": "cjk",
+      "source": "tour-ingest-12",
+      "cue_count": 214,
+      "quality": 95,
+      "checksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "base_revision": 1
+    },
+    "expect": {"revision": 2}
+  },
+  {
+    "action": "publish-caption",
+    "data": {"asset": "tour-film", "revision": 2, "expected_active": 1},
+    "expect": {"state": "published"}
+  },
+  {
+    "action": "record-permission",
+    "data": {
+      "grant_id": "T-CN",
+      "asset": "tour-film",
+      "revision": 2,
+      "region": "CN",
+      "purpose": "screening",
+      "start": "2027-04-01",
+      "end": "2027-05-01",
+      "reference": "CN tour memo revised for revision 2",
+      "expected_version": 2
+    },
+    "expect": {"permission_version": 3}
+  },
+  {
+    "action": "record-permission",
+    "data": {
+      "grant_id": "T-TW",
+      "asset": "tour-film",
+      "revision": 2,
+      "region": "TW",
+      "purpose": "screening",
+      "start": "2027-04-01",
+      "end": "2027-05-01",
+      "reference": "TW tour memo revised for revision 2",
+      "expected_version": 1
+    },
+    "expect": {"permission_version": 2}
+  },
+  {
+    "action": "select-tour",
+    "data": {"tour_id": "T-TOUR-1"},
+    "expect": {"status": "selected", "plan_epoch": 2}
+  },
+  {
+    "action": "confirm-station",
+    "data": {"tour_id": "T-TOUR-1", "station_id": "SH"},
+    "expect": {
+      "confirmed": true,
+      "issued": true,
+      "duplicate": false,
+      "receipt": "tour:T-TOUR-1:SH",
+      "asset": "tour-film",
+      "revision": 2,
+      "tour_status": "locked",
+      "locked_station_id": "SH"
+    }
+  },
+  {
+    "action": "stage-caption",
+    "data": {
+      "asset": "tour-film",
+      "film": "reef-tour",
+      "language": "zh",
+      "script": "cjk",
+      "source": "tour-ingest-13",
+      "cue_count": 220,
+      "quality": 97,
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "base_revision": 2
+    },
+    "expect": {"revision": 3}
+  },
+  {
+    "action": "publish-caption",
+    "data": {"asset": "tour-film", "revision": 3, "expected_active": 2},
+    "expect": {"state": "published"}
+  },
+  {
+    "action": "revoke-permission",
+    "data": {
+      "grant_id": "T-TW",
+      "expected_version": 2,
+      "reference": "TW grant withdrawn after first station lock"
+    },
+    "expect": {"revoked": true, "permission_version": 3}
+  },
+  {
+    "action": "select-tour",
+    "data": {"tour_id": "T-TOUR-1"},
+    "expect": {"status": "locked", "plan_epoch": 3}
+  },
+  {
+    "action": "confirm-station",
+    "data": {"tour_id": "T-TOUR-1", "station_id": "TP"},
+    "expect": {"confirmed": false, "issued": false, "reason": "missing_authorization"}
+  },
+  {
+    "action": "record-permission",
+    "data": {
+      "grant_id": "T-TW-2",
+      "asset": "tour-film",
+      "revision": 2,
+      "region": "TW",
+      "purpose": "screening",
+      "start": "2027-04-01",
+      "end": "2027-05-01",
+      "reference": "TP same-revision supplementary evidence"
+    },
+    "expect": {"permission_version": 1}
+  },
+  {
+    "action": "confirm-station",
+    "data": {"tour_id": "T-TOUR-1", "station_id": "TP"},
+    "expect": {
+      "confirmed": true,
+      "issued": true,
+      "duplicate": false,
+      "receipt": "tour:T-TOUR-1:TP",
+      "revision": 2,
+      "tour_status": "locked"
+    }
+  },
+  {
+    "action": "confirm-station",
+    "data": {"tour_id": "T-TOUR-1", "station_id": "TP"},
+    "expect": {
+      "confirmed": true,
+      "issued": true,
+      "duplicate": true,
+      "receipt": "tour:T-TOUR-1:TP"
+    }
+  },
+  {
+    "action": "verify-tour-credential",
+    "data": {"receipt": "tour:T-TOUR-1:SH", "on": "2027-04-11"},
+    "expect": {"valid": true, "reason": "authorized", "revision": 2}
+  },
+  {
+    "action": "verify-tour-credential",
+    "data": {"receipt": "tour:T-TOUR-1:TP", "on": "2027-04-19"},
+    "expect": {"valid": true, "revision": 2}
+  },
+  {
+    "action": "revoke-permission",
+    "data": {
+      "grant_id": "T-CN",
+      "expected_version": 3,
+      "reference": "CN basis revoked after SH credential issued"
+    },
+    "expect": {"revoked": true, "permission_version": 4}
+  },
+  {
+    "action": "verify-tour-credential",
+    "data": {"receipt": "tour:T-TOUR-1:SH", "on": "2027-04-11"},
+    "expect": {"valid": false, "reason": "license_revoked", "revision": 2}
+  },
+  {
+    "action": "get-tour",
+    "data": {"tour_id": "T-TOUR-1"},
+    "expect": {
+      "tour_id": "T-TOUR-1",
+      "status": "locked",
+      "issued_count": 2,
+      "confirmed_stations": ["SH", "TP"]
+    }
+  }
+]
